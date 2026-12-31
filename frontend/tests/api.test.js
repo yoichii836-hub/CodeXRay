@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { api } from '../src/services/api'
 
 const run = {
@@ -13,7 +13,28 @@ const run = {
 
 describe('browser-local visitor data', () => {
   beforeEach(() => localStorage.clear())
-  afterEach(() => localStorage.clear())
+  afterEach(() => {
+    localStorage.clear()
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
+
+  it('sends API requests to the configured backend URL', async () => {
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test/')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ status: 'ok' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    await api.policy()
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.example.test/api/execution/policy',
+      expect.any(Object),
+    )
+  })
 
   it('saves and opens execution history in this browser', async () => {
     const saved = await api.save(run)

@@ -1,7 +1,8 @@
 async function request(path, options = {}) {
   let response
   try {
-    response = await fetch(`/api${path}`, {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') ?? ''
+    response = await fetch(`${apiBaseUrl}/api${path}`, {
       ...options,
       headers: options.body ? { 'Content-Type': 'application/json' } : undefined,
       body: options.body ? JSON.stringify(options.body) : undefined,
