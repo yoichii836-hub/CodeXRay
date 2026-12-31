@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Home"},{"path":"/dashboard","title":"Dashboard"},{"path":"/visualizer","title":"Code Visualizer"},{"path":"/history","title":"Execution History"},{"path":"/learn","title":"Learn Python"},{"path":"/about","title":"About & Settings"}]}

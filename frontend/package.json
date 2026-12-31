@@ -1,0 +1,41 @@
+{
+  "name": "codexray-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.9",
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "@monaco-editor/react": "^4.7.0",
+    "@xyflow/react": "^12.12.1",
+    "fflate": "^0.8.4",
+    "framer-motion": "^15.0.3",
+    "js-interpreter": "^6.0.2",
+    "lucide-react": "^1.96.0",
+    "monaco-editor": "0.53.0",
+    "pyodide": "314.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
