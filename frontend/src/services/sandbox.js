@@ -9,11 +9,11 @@ const LOAD_TIMEOUT = 60000
 let spare = null
 
 function createWorker() {
-  const worker = new Worker('/sandbox/worker.js')
+  const worker = new Worker('/sandbox/worker.js', { type: 'module' })
   const ready = new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('The Python sandbox took too long to load.')), LOAD_TIMEOUT)
     worker.onmessage = ({ data }) => { clearTimeout(timer); data.type === 'ready' ? resolve() : reject(new Error(data.message)) }
-    worker.onerror = () => { clearTimeout(timer); reject(new Error('Could not load the Python sandbox. Run "npm install" again.')) }
+    worker.onerror = () => { clearTimeout(timer); reject(new Error('Could not load the Python sandbox. Check your connection and reload the page.')) }
     worker.postMessage({ type: 'init', tracer })
   })
   ready.catch(() => {})

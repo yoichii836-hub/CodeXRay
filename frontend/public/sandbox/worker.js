@@ -1,5 +1,5 @@
 /* Runs user code inside WebAssembly. One worker serves exactly one run, then it is destroyed. */
-importScripts('/pyodide/pyodide.js')
+import { loadPyodide } from '/pyodide/pyodide.mjs'
 
 const send = self.postMessage.bind(self)
 let run = null
