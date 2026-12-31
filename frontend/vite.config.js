@@ -1,4 +1,4 @@
-import { createReadStream, existsSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -37,10 +37,28 @@ function sandbox() {
   }
 }
 
+function pyodideBuildAssets() {
+  return {
+    name: 'codexray-pyodide-build-assets',
+    apply: 'build',
+    buildStart() {
+      for (const name of FILES) {
+        const file = path.join(root, 'node_modules/pyodide', name)
+        if (!existsSync(file)) throw new Error(`Missing Pyodide asset: ${name}`)
+        this.emitFile({
+          type: 'asset',
+          fileName: `pyodide/${name}`,
+          source: readFileSync(file),
+        })
+      }
+    },
+  }
+}
+
 const proxy = { '/api': 'http://127.0.0.1:8000' }
 
 export default defineConfig({
-  plugins: [sandbox(), react(), tailwindcss()],
+  plugins: [sandbox(), pyodideBuildAssets(), react(), tailwindcss()],
   server: { host: '0.0.0.0', port: 5173, strictPort: true, allowedHosts: true, proxy, fs: { allow: ['..'] } },
   preview: { host: '0.0.0.0', port: 5173, strictPort: true, proxy },
   worker: { format: 'es' },
