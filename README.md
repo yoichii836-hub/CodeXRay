@@ -1,26 +1,27 @@
+
 # CodeXRay
 **See Every Step. Understand Every Line.**
 Local code visualizer and debugger for Python, JavaScript and TypeScript, with educational C/C++ tracing. Free, no API key, no AI models.
 
-## VS Code madhe kase chalvaiche (Windows)
-Pahile install kara: **Python 3.11+** (install kartana "Add python.exe to PATH" tick kara) ani **Node.js 22.12+** (LTS).
+## How to Run in VS Code (Windows)
+First, install: **Python 3.11+** (make sure to check "Add python.exe to PATH" during installation) and **Node.js 22.12+** (LTS).
 
-1. ZIP extract kara. VS Code: `File > Open Folder` > `CodeXRay`.
+1. Extract the ZIP file. In VS Code: `File > Open Folder` > `CodeXRay`.
 2. `Terminal > New Terminal`.
-3. Ekdach (internet lagel):
+3. Run once (internet required):
 
        powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
-4. Pratyek veli:
+4. Every time you want to run the project:
 
        powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 
-   Don navin PowerShell windows ughdtil (backend, frontend). Tya chalu theva.
-5. Browser madhe **http://localhost:5173** ughda (Chrome kinva Edge).
+   Two new PowerShell windows will open (backend, frontend). Keep both running.
+5. Open **http://localhost:5173** in your browser (Chrome or Edge).
 
-Band karayla donhi windows madhe `Ctrl+C`.
+To stop, press `Ctrl+C` in both windows.
 
-### Manual commands (don terminals)
+### Manual Commands (Two Terminals)
     cd backend
     python -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -33,13 +34,13 @@ Band karayla donhi windows madhe `Ctrl+C`.
 ## Tests
     powershell -ExecutionPolicy Bypass -File scripts\test.ps1
 
-## Adchani (Troubleshooting)
-| Problem | Upay |
+## Troubleshooting
+| Problem | Solution |
 |---|---|
-| `python` not recognized | Python punha install kara, PATH option tick kara |
-| `npm` not recognized | Node.js install karun VS Code restart kara |
-| Port 5173 / 8000 busy | Juni window band kara |
-| "Backend is not reachable" | Backend window madhil error tapasa |
+| `python` not recognized | Reinstall Python and make sure to check the PATH option |
+| `npm` not recognized | Install Node.js and restart VS Code |
+| Port 5173 / 8000 busy | Close the old window |
+| "Backend is not reachable" | Check the error in the backend window |
 
 ## Features
 Monaco editor, Python/JavaScript/TypeScript tracing, educational C/C++ subset tracing,
